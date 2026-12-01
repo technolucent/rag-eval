@@ -36,3 +36,17 @@ python rbac.py
 50 test queries
 Precision@1: 50/50 (100%)
 Docs loaded from SQLite database
+
+## API
+```bash
+uvicorn api:app --reload
+
+## cURL
+curl -X POST http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is RAG?", "role": "user"}'
+
+
+## Docker
+docker build -t rag-api .
+docker run -p 8000:8000 rag-api
