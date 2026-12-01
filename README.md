@@ -1,18 +1,38 @@
-# RAG with Evaluation
+# Evaluated RAG System
 
-Advanced RAG system with:
+Advanced RAG system with citations, evaluation, hybrid search, role-based access, and guardrails.
+
+## Features
 - Citations
-- Precision@1 evaluation
+- Precision@1 evaluation (50 queries — 100%)
 - Hybrid search (BM25 + Vector)
+- Role-based access control (admin / user)
+- Guardrails (length + blocked keywords)
+- Docs stored in SQLite
 
 ## Files
 - `app.py` — Interactive retrieval with citations
-- `eval.py` — Precision@1 evaluation
+- `eval.py` / `eval_50.py` — Precision@1 evaluation
 - `hybrid.py` — Hybrid search demo
+- `guardrails.py` — Input validation
+- `rbac.py` — Role-based access
+- `Database_Retrieval.py` — DB setup
 
-## Run
-```bash
+## Setup
 pip install -r requirements.txt
+python Database_Retrieval.py
+
+
+## How to run
 python app.py
-python eval.py
+python eval_50.py
 python hybrid.py
+python guardrails.py
+python rbac.py
+
+
+
+## Evaluation Results
+50 test queries
+Precision@1: 50/50 (100%)
+Docs loaded from SQLite database
