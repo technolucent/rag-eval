@@ -1,52 +1,45 @@
 # Evaluated RAG System
 
-Advanced RAG system with citations, evaluation, hybrid search, role-based access, and guardrails.
+Production-ready document Q&A system with evaluation, access control, and deployment.
 
-## Features
-- Citations
-- Precision@1 evaluation (50 queries — 100%)
-- Hybrid search (BM25 + Vector)
-- Role-based access control (admin / user)
-- Guardrails (length + blocked keywords)
-- Docs stored in SQLite
+## Problem
 
-## Files
-- `app.py` — Interactive retrieval with citations
-- `eval.py` / `eval_50.py` — Precision@1 evaluation
-- `hybrid.py` — Hybrid search demo
-- `guardrails.py` — Input validation
-- `rbac.py` — Role-based access
-- `Database_Retrieval.py` — DB setup
+Need a reliable RAG system that can be evaluated, secured, and deployed.
 
-## Setup
+## Solution
+
+- SQLite-backed document store
+- FAISS vector search + hybrid (BM25)
+- Role-based access (admin/user)
+- Input guardrails
+- Automated benchmark (50 queries)
+- FastAPI endpoint + Docker
+
+## Results
+
+| Metric | Value |
+|--------|-------|
+| Test queries | 50 |
+| Precision@1 | 100% |
+| Access control | Working |
+| Guardrails | Active |
+
+## Architecture
+
+User request goes to FastAPI, then through guardrails and role check, then to the vector store, and returns the response. Documents are loaded from SQLite.
+
+## Quick Start
+
+```bash
 pip install -r requirements.txt
 python Database_Retrieval.py
-
-
-## How to run
-python app.py
-python eval_50.py
-python hybrid.py
-python guardrails.py
-python rbac.py
-
-
-
-## Evaluation Results
-50 test queries
-Precision@1: 50/50 (100%)
-Docs loaded from SQLite database
-
-## API
-```bash
 uvicorn api:app --reload
 
-## cURL
+## Docker
+docker build -t rag-eval .
+docker run -p 8000:8000 rag-eval
+
+## API Example
 curl -X POST http://127.0.0.1:8000/ask \
   -H "Content-Type: application/json" \
   -d '{"question": "What is RAG?", "role": "user"}'
-
-
-## Docker
-docker build -t rag-api .
-docker run -p 8000:8000 rag-api
